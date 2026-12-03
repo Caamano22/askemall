@@ -7,10 +7,10 @@ const STATUS_BADGE: Record<
   ok: { label: "FREE", className: "bg-[#eef7ee] text-[#2e7d32]" },
   not_configured: {
     label: "NOT SET UP",
-    className: "bg-[#fff3e0] text-[#e65100]",
+    className: "bg-[#fdf1ea] text-[#c2410c]",
   },
-  error: { label: "UNAVAILABLE", className: "bg-[#fdecea] text-[#b3261e]" },
-  timeout: { label: "TIMED OUT", className: "bg-[#fdecea] text-[#b3261e]" },
+  error: { label: "UNAVAILABLE", className: "bg-[#fdf1ea] text-[#9a3412]" },
+  timeout: { label: "TIMED OUT", className: "bg-[#fdf1ea] text-[#9a3412]" },
 };
 
 export function AnswerCard({ result }: { result: ProviderResult }) {
@@ -26,7 +26,7 @@ export function AnswerCard({ result }: { result: ProviderResult }) {
         </span>
       </h3>
       {result.status === "ok" && result.text ? (
-        <p className="text-sm text-[#33334a] mt-2.5 whitespace-pre-wrap flex-1">
+        <p className="text-sm text-ink mt-2.5 whitespace-pre-wrap flex-1">
           {result.text}
         </p>
       ) : (

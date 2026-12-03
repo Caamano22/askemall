@@ -25,7 +25,7 @@ export function UpgradeButton({
         {children}
       </button>
       {showNotice && (
-        <span className="mt-2 block rounded-lg bg-[#fff3e0] px-3 py-2 text-[13px] leading-snug text-[#7a4a00]">
+        <span className="mt-2 block rounded-lg bg-[#e8f3f0] px-3 py-2 text-[13px] leading-snug text-[#0f766e]">
           Pro checkout is coming soon — payments aren&apos;t wired up yet
           (Stripe is still to be connected). Nothing has been charged.
         </span>
@@ -41,7 +41,7 @@ export function ProLockedCard({ label, note }: { label: string; note: string }) 
         <span>
           {label} <span aria-hidden>🔒</span>
         </span>
-        <span className="text-[11px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap bg-[#fff3e0] text-[#e65100]">
+        <span className="text-[11px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap bg-[#fdf1ea] text-[#c2410c]">
           PRO
         </span>
       </h3>

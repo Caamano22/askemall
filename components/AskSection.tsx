@@ -113,7 +113,7 @@ export default function AskSection() {
 
   return (
     <div>
-      <div className="rounded-2xl border border-line bg-white p-[18px] shadow-[0_6px_24px_rgba(108,76,241,0.08)]">
+      <div className="rounded-2xl border border-line bg-white p-[18px] shadow-[0_6px_24px_rgba(194,65,12,0.08)]">
         <textarea
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
@@ -164,7 +164,7 @@ export default function AskSection() {
           </button>
         </div>
         {proNote && (
-          <p className="mt-3 rounded-lg bg-[#fff3e0] px-3 py-2 text-[13px] leading-snug text-[#7a4a00]">
+          <p className="mt-3 rounded-lg bg-[#e8f3f0] px-3 py-2 text-[13px] leading-snug text-[#0f766e]">
             That model is Pro-only. Pro checkout is coming soon — payments
             aren&apos;t wired up yet (Stripe is still to be connected).
           </p>
@@ -201,7 +201,7 @@ export default function AskSection() {
         {error && (
           <p
             role="alert"
-            className="mt-3 rounded-lg bg-[#fdecea] px-3 py-2 text-sm text-[#b3261e]"
+            className="mt-3 rounded-lg bg-[#fdf1ea] px-3 py-2 text-sm text-[#9a3412]"
           >
             {error}
           </p>
@@ -211,7 +211,7 @@ export default function AskSection() {
       {(loading || results) && (
         <div className="mt-[18px]">
           {askedQuestion && (
-            <h2 className="text-lg font-bold mb-3">
+            <h2 className="text-lg font-display font-bold mb-3">
               “{askedQuestion}”
             </h2>
           )}

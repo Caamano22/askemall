@@ -5,7 +5,7 @@ export default function Home() {
   return (
     <div className="mx-auto max-w-[960px] px-[18px] pt-6 pb-16">
       <header className="text-center pt-7 pb-2">
-        <div className="text-[44px] font-black tracking-[-1.5px] leading-none">
+        <div className="text-[44px] font-display font-bold tracking-[-1px] leading-none">
           Ask<span className="text-accent">Em</span>
           <em className="not-italic text-accent2">All</em>
         </div>
@@ -23,7 +23,7 @@ export default function Home() {
       </div>
 
       <section id="pricing" className="mt-11 scroll-mt-6">
-        <h2 className="text-[22px] font-bold tracking-[-0.5px]">Pricing</h2>
+        <h2 className="text-[22px] font-display font-bold tracking-[-0.5px]">Pricing</h2>
         <p className="text-muted max-w-[640px]">
           Free with limits, pay for more. The people who cost the most in API
           fees are the ones paying — that&apos;s what makes it work.
@@ -35,12 +35,12 @@ export default function Home() {
               $0 <small className="text-sm font-normal text-muted">forever</small>
             </div>
             <ul className="text-sm list-none">
-              <li className="py-1.5 border-t border-[#f0edfa]">5 queries a day</li>
-              <li className="py-1.5 border-t border-[#f0edfa]">
+              <li className="py-1.5 border-t border-[#efe8db]">5 queries a day</li>
+              <li className="py-1.5 border-t border-[#efe8db]">
                 3 free models side by side
               </li>
-              <li className="py-1.5 border-t border-[#f0edfa]">Ads shown</li>
-              <li className="py-1.5 border-t border-[#f0edfa]">
+              <li className="py-1.5 border-t border-[#efe8db]">Ads shown</li>
+              <li className="py-1.5 border-t border-[#efe8db]">
                 No saved history
               </li>
             </ul>
@@ -61,19 +61,19 @@ export default function Home() {
               </small>
             </div>
             <ul className="text-sm list-none">
-              <li className="py-1.5 border-t border-[#f0edfa]">
+              <li className="py-1.5 border-t border-[#efe8db]">
                 Unlimited queries (500/mo fair use)
               </li>
-              <li className="py-1.5 border-t border-[#f0edfa]">
+              <li className="py-1.5 border-t border-[#efe8db]">
                 6 models incl. GPT-4o, Claude, Gemini Pro
               </li>
-              <li className="py-1.5 border-t border-[#f0edfa]">
+              <li className="py-1.5 border-t border-[#efe8db]">
                 Priority speed, full history
               </li>
-              <li className="py-1.5 border-t border-[#f0edfa]">
+              <li className="py-1.5 border-t border-[#efe8db]">
                 No ads · export &amp; share
               </li>
-              <li className="py-1.5 border-t border-[#f0edfa]">
+              <li className="py-1.5 border-t border-[#efe8db]">
                 7-day free trial
               </li>
             </ul>
@@ -92,14 +92,14 @@ export default function Home() {
               $5 <small className="text-sm font-normal text-muted">· 100 queries</small>
             </div>
             <ul className="text-sm list-none">
-              <li className="py-1.5 border-t border-[#f0edfa]">
+              <li className="py-1.5 border-t border-[#efe8db]">
                 Premium models included
               </li>
-              <li className="py-1.5 border-t border-[#f0edfa]">No expiry</li>
-              <li className="py-1.5 border-t border-[#f0edfa]">
+              <li className="py-1.5 border-t border-[#efe8db]">No expiry</li>
+              <li className="py-1.5 border-t border-[#efe8db]">
                 For people who&apos;d never subscribe
               </li>
-              <li className="py-1.5 border-t border-[#f0edfa]">
+              <li className="py-1.5 border-t border-[#efe8db]">
                 Pay only when you ask
               </li>
             </ul>
@@ -111,7 +111,7 @@ export default function Home() {
       </section>
 
       <section className="mt-11">
-        <h2 className="text-[22px] font-bold tracking-[-0.5px]">
+        <h2 className="text-[22px] font-display font-bold tracking-[-0.5px]">
           How it works
         </h2>
         <p className="text-muted max-w-[640px]">
