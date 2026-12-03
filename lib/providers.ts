@@ -4,10 +4,17 @@ export const FREE_PROVIDERS: {
   id: ProviderId;
   label: string;
   note: string;
+  /** Reasoning models "think" before answering, so they are slower. */
+  reasoning?: boolean;
 }[] = [
   { id: "gemini", label: "Gemini Flash", note: "Google · free" },
   { id: "groq", label: "GPT-OSS 120B · Groq", note: "Groq · free" },
-  { id: "openrouter", label: "Nemotron · OpenRouter", note: "OpenRouter · free" },
+  {
+    id: "openrouter",
+    label: "Nemotron · OpenRouter",
+    note: "OpenRouter · free",
+    reasoning: true,
+  },
   { id: "qwen", label: "Qwen 3 · Groq", note: "Groq · free" },
 ];
 

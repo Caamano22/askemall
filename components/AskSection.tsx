@@ -250,7 +250,15 @@ export default function AskSection() {
                   />
                 ))
               : (results ?? []).map((r) => (
-                  <AnswerCard key={r.provider} result={r} />
+                  <AnswerCard
+                    key={r.provider}
+                    result={r}
+                    isFastest={fastest?.provider === r.provider}
+                    isReasoning={
+                      FREE_PROVIDERS.find((p) => p.id === r.provider)
+                        ?.reasoning ?? false
+                    }
+                  />
                 ))}
           </div>
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AnswerCard } from "@/components/AnswerCard";
+import { FREE_PROVIDERS } from "@/lib/providers";
 import { decodeShare } from "@/lib/share";
 
 /**
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   return {
     title: `“${payload.q}” — AskEmAll`,
-    description: `See how Gemini, Llama and Mistral answered: “${payload.q}”`,
+    description: `See how the AIs answered: “${payload.q}”`,
   };
 }
 
@@ -59,6 +60,12 @@ export default async function SharedPage({ params }: Props) {
   }
 
   const answered = payload.results.filter((r) => r.status === "ok").length;
+  const timed = payload.results.filter(
+    (r) => r.status === "ok" && typeof r.ms === "number",
+  );
+  const fastest = timed.length
+    ? timed.reduce((a, b) => (a.ms! < b.ms! ? a : b))
+    : null;
   const when = new Date(payload.at).toLocaleString("en-CA", {
     dateStyle: "medium",
     timeStyle: "short",
@@ -67,7 +74,7 @@ export default async function SharedPage({ params }: Props) {
   return (
     <div className="mx-auto max-w-[960px] px-[18px] pt-6 pb-16">
       <header className="text-center pt-7 pb-2">
-        <Link href="/" className="text-[32px] font-black tracking-[-1px]">
+        <Link href="/" className="text-[32px] font-display font-bold tracking-[-1px]">
           Ask<span className="text-accent">Em</span>
           <em className="not-italic text-accent2">All</em>
         </Link>
@@ -76,11 +83,19 @@ export default async function SharedPage({ params }: Props) {
         </p>
       </header>
 
-      <h1 className="text-2xl font-bold mt-6 mb-4">“{payload.q}”</h1>
+      <h1 className="text-2xl font-display font-bold mt-6 mb-4">“{payload.q}”</h1>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
         {payload.results.map((r) => (
-          <AnswerCard key={r.provider} result={r} />
+          <AnswerCard
+            key={r.provider}
+            result={r}
+            isFastest={fastest?.provider === r.provider}
+            isReasoning={
+              FREE_PROVIDERS.find((p) => p.id === r.provider)?.reasoning ??
+              false
+            }
+          />
         ))}
       </div>
 
@@ -94,8 +109,8 @@ export default async function SharedPage({ params }: Props) {
 
       <div className="mt-8 text-center">
         <p className="text-muted text-sm mb-3">
-          Got your own question? Ask all three models at once — free, 5
-          queries a day.
+          Got your own question? Ask three AIs at once — free, 5 queries a
+          day.
         </p>
         <Link
           href="/"
