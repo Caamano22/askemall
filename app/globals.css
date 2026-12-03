@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #6c4cf1;
+  --color-accent2: #ff6b4a;
+  --color-ink: #1a1a2e;
+  --color-muted: #5b5b6e;
+  --color-line: #e6e2f5;
+  --color-cream: #f7f5ff;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
