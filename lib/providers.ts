@@ -193,7 +193,12 @@ async function askOpenRouter(question: string): Promise<ProviderResult> {
         body: JSON.stringify({
           model: "nvidia/nemotron-3.5-lightning:free",
           messages: [{ role: "user", content: question }],
-          max_tokens: 800,
+          // Nemotron is a reasoning model: it spends tokens "thinking" before
+          // answering, and those reasoning tokens count against max_tokens.
+          // At 800 the thinking alone exhausted the budget on real questions,
+          // leaving content null ("empty answer"). 4000 leaves room for
+          // reasoning AND the answer. Free tier, so no cost impact.
+          max_tokens: 4000,
           temperature: 0.7,
         }),
         signal: AbortSignal.timeout(TIMEOUT_MS),
