@@ -1,4 +1,4 @@
-export type ProviderId = "gemini" | "groq" | "openrouter";
+export type ProviderId = "gemini" | "groq" | "openrouter" | "qwen";
 
 export type ProviderStatus = "ok" | "not_configured" | "error" | "timeout";
 

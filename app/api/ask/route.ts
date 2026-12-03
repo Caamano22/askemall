@@ -1,4 +1,4 @@
-import { fanOut, FREE_PROVIDERS } from "@/lib/providers";
+import { fanOut, FREE_PICK_LIMIT, FREE_PROVIDERS } from "@/lib/providers";
 import { encodeShare } from "@/lib/share";
 import { DAILY_LIMIT, getUsage, setUsage } from "@/lib/quota";
 import type { ProviderId } from "@/lib/types";
@@ -43,6 +43,15 @@ export async function POST(req: Request) {
   if (requested.length === 0) {
     return Response.json(
       { error: "Pick at least one free model." },
+      { status: 400 },
+    );
+  }
+  // Free tier picks any 3 of the free roster per query; Pro picks 6.
+  if (requested.length > FREE_PICK_LIMIT) {
+    return Response.json(
+      {
+        error: `Free picks up to ${FREE_PICK_LIMIT} models per query — Pro picks 6.`,
+      },
       { status: 400 },
     );
   }

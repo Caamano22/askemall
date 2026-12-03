@@ -37,7 +37,7 @@ export default function Home() {
             <ul className="text-sm list-none">
               <li className="py-1.5 border-t border-[#efe8db]">5 queries a day</li>
               <li className="py-1.5 border-t border-[#efe8db]">
-                3 free models side by side
+                4 free models to choose from — pick any 3
               </li>
               <li className="py-1.5 border-t border-[#efe8db]">Ads shown</li>
               <li className="py-1.5 border-t border-[#efe8db]">
@@ -65,7 +65,7 @@ export default function Home() {
                 Unlimited queries (500/mo fair use)
               </li>
               <li className="py-1.5 border-t border-[#efe8db]">
-                6 models incl. GPT-4o, Claude, Gemini Pro
+                Pick any 6 models, incl. GPT-4o, Claude, Gemini Pro
               </li>
               <li className="py-1.5 border-t border-[#efe8db]">
                 Priority speed, full history
@@ -126,8 +126,9 @@ export default function Home() {
           </div>
           <div className="rounded-2xl border border-line bg-white p-4 text-sm">
             <b className="block text-[15px] mb-1">2 · It fans out</b>
-            Free APIs (Gemini, Groq/GPT-OSS, OpenRouter) answer in parallel. Pro
-            adds GPT-4o, Claude and Gemini Pro.
+            Pick any 3 free models — Gemini, GPT-OSS, Nemotron, Qwen — and
+            they answer in parallel. Pro picks any 6, adding GPT-4o, Claude
+            and Gemini Pro.
           </div>
           <div className="rounded-2xl border border-line bg-white p-4 text-sm">
             <b className="block text-[15px] mb-1">3 · You compare</b>

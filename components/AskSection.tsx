@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnswerCard, ThinkingCard } from "@/components/AnswerCard";
 import { ProLockedCard } from "@/components/UpgradeButton";
-import { FREE_PROVIDERS, PRO_MODELS } from "@/lib/providers";
+import { FREE_PICK_LIMIT, FREE_PROVIDERS, PRO_MODELS } from "@/lib/providers";
 import type { AskResponse, ProviderId } from "@/lib/types";
 
 const EXAMPLES = [
@@ -15,7 +15,7 @@ const EXAMPLES = [
 export default function AskSection() {
   const [question, setQuestion] = useState(EXAMPLES[0]);
   const [selected, setSelected] = useState<ProviderId[]>(
-    FREE_PROVIDERS.map((p) => p.id),
+    FREE_PROVIDERS.slice(0, FREE_PICK_LIMIT).map((p) => p.id),
   );
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState<AskResponse["results"] | null>(null);
@@ -24,7 +24,7 @@ export default function AskSection() {
   const [remaining, setRemaining] = useState<number | null>(null);
   const [limit, setLimit] = useState(5);
   const [error, setError] = useState<string | null>(null);
-  const [proNote, setProNote] = useState(false);
+  const [proNote, setProNote] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -42,9 +42,12 @@ export default function AskSection() {
   }, []);
 
   const toggleModel = (id: ProviderId) => {
-    setSelected((prev) =>
-      prev.includes(id) ? prev.filter((m) => m !== id) : [...prev, id],
-    );
+    setSelected((prev) => {
+      if (prev.includes(id)) return prev.filter((m) => m !== id);
+      // Free picks up to FREE_PICK_LIMIT per query; a 4th needs Pro.
+      if (prev.length >= FREE_PICK_LIMIT) return prev;
+      return [...prev, id];
+    });
   };
 
   const ask = async () => {
@@ -127,16 +130,30 @@ export default function AskSection() {
         <div className="flex flex-wrap gap-2 items-center mt-3">
           {FREE_PROVIDERS.map((m) => {
             const on = selected.includes(m.id);
+            const atLimit = !on && selected.length >= FREE_PICK_LIMIT;
             return (
               <button
                 key={m.id}
                 type="button"
-                onClick={() => toggleModel(m.id)}
+                onClick={() =>
+                  atLimit
+                    ? setProNote(
+                        `Free picks ${FREE_PICK_LIMIT} models per query. Pro picks any 6 — and checkout is coming soon (Stripe isn't connected yet).`,
+                      )
+                    : toggleModel(m.id)
+                }
                 aria-pressed={on}
+                title={
+                  atLimit
+                    ? `Free picks ${FREE_PICK_LIMIT} — Pro picks 6`
+                    : undefined
+                }
                 className={`rounded-full border px-3 py-[7px] text-[13px] font-semibold cursor-pointer ${
                   on
                     ? "bg-accent border-accent text-white"
-                    : "bg-white border-line text-ink"
+                    : atLimit
+                      ? "bg-white border-line text-ink opacity-55"
+                      : "bg-white border-line text-ink"
                 }`}
               >
                 {m.label} <small className="font-normal opacity-75">free</small>
@@ -147,7 +164,11 @@ export default function AskSection() {
             <button
               key={m.label}
               type="button"
-              onClick={() => setProNote(true)}
+              onClick={() =>
+                setProNote(
+                  "That model is Pro-only. Pro checkout is coming soon — payments aren't wired up yet (Stripe is still to be connected).",
+                )
+              }
               title="Pro only"
               className="rounded-full border border-line bg-white px-3 py-[7px] text-[13px] font-semibold opacity-55 cursor-pointer"
             >
@@ -165,10 +186,13 @@ export default function AskSection() {
         </div>
         {proNote && (
           <p className="mt-3 rounded-lg bg-[#e8f3f0] px-3 py-2 text-[13px] leading-snug text-[#0f766e]">
-            That model is Pro-only. Pro checkout is coming soon — payments
-            aren&apos;t wired up yet (Stripe is still to be connected).
+            {proNote}
           </p>
         )}
+        <p className="text-[13px] text-muted mt-2.5">
+          Free: pick any {FREE_PICK_LIMIT} of {FREE_PROVIDERS.length} free
+          models · Pro picks any 6, incl. GPT-4o and Claude.
+        </p>
         <p className="text-[13px] text-muted mt-2.5">
           Free plan:{" "}
           <b className="text-ink">

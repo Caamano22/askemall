@@ -8,7 +8,11 @@ export const FREE_PROVIDERS: {
   { id: "gemini", label: "Gemini Flash", note: "Google · free" },
   { id: "groq", label: "GPT-OSS 120B · Groq", note: "Groq · free" },
   { id: "openrouter", label: "Nemotron · OpenRouter", note: "OpenRouter · free" },
+  { id: "qwen", label: "Qwen 3 · Groq", note: "Groq · free" },
 ];
+
+/** Free tier: pick any 3 of the free roster per query. Pro picks 6. */
+export const FREE_PICK_LIMIT = 3;
 
 /** Premium models. Pro-only, shown locked until Stripe is wired up. */
 export const PRO_MODELS: { label: string; note: string }[] = [
@@ -166,6 +170,55 @@ async function askGroq(question: string): Promise<ProviderResult> {
   }
 }
 
+async function askQwen(question: string): Promise<ProviderResult> {
+  const key = process.env.GROQ_API_KEY;
+  if (!key) {
+    return failure(
+      "qwen",
+      "not_configured",
+      "No Groq API key is configured on this server yet.",
+    );
+  }
+  const started = Date.now();
+  try {
+    const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${key}`,
+        "User-Agent":
+          "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
+      },
+      body: JSON.stringify({
+        model: "qwen/qwen3.8-27b",
+        messages: [{ role: "user", content: question }],
+        max_tokens: 800,
+        temperature: 0.7,
+      }),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (!res.ok) {
+      return failure("qwen", "error", `Groq returned HTTP ${res.status}.`);
+    }
+    const text = chatText(await res.json());
+    if (!text) {
+      return failure("qwen", "error", "Groq returned an empty answer.");
+    }
+    return {
+      provider: "qwen",
+      label: labelFor("qwen"),
+      status: "ok",
+      text,
+      ms: Date.now() - started,
+    };
+  } catch (err) {
+    if (err instanceof Error && err.name === "TimeoutError") {
+      return failure("qwen", "timeout", "Groq took too long to answer.");
+    }
+    return failure("qwen", "error", toErrorMessage(err));
+  }
+}
+
 async function askOpenRouter(question: string): Promise<ProviderResult> {
   const key = process.env.OPENROUTER_API_KEY;
   if (!key) {
@@ -242,6 +295,7 @@ const ASKERS: Record<ProviderId, (q: string) => Promise<ProviderResult>> = {
   gemini: askGemini,
   groq: askGroq,
   openrouter: askOpenRouter,
+  qwen: askQwen,
 };
 
 /**
