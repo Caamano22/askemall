@@ -17,7 +17,7 @@ export const PRO_MODELS: { label: string; note: string }[] = [
   { label: "Gemini Pro", note: "Google · Pro" },
 ];
 
-const TIMEOUT_MS = 20_000;
+const TIMEOUT_MS = 45_000;
 
 function labelFor(id: ProviderId): string {
   return FREE_PROVIDERS.find((p) => p.id === id)?.label ?? id;

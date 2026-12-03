@@ -3,6 +3,11 @@ import { encodeShare } from "@/lib/share";
 import { DAILY_LIMIT, getUsage, setUsage } from "@/lib/quota";
 import type { ProviderId } from "@/lib/types";
 
+// The slowest free provider (Nemotron, a reasoning model) can take 30-40s
+// on a real question. Vercel Hobby allows up to 60s; give the route that
+// headroom so a slow provider doesn't get killed by the platform.
+export const maxDuration = 60;
+
 const VALID_IDS = FREE_PROVIDERS.map((p) => p.id);
 
 export async function POST(req: Request) {
