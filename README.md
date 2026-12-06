@@ -40,6 +40,79 @@ on the server in `lib/providers.ts` and never sent to the browser.
   limit, not abuse-proof. A real account system replaces it.
 - `app/a/[id]/page.tsx` — shareable answer pages.
 
+## Payments (Stripe)
+
+Pro and credits are sold through Stripe Checkout (hosted page — no card
+data ever touches this app):
+
+- `app/api/checkout/route.ts` — POST `{ plan }` (`pro_monthly`,
+  `pro_yearly`, `credits`) creates a Checkout Session and returns its
+  URL. Pro is a subscription with a **7-day free trial**; credits are a
+  one-off payment. The pricing buttons in `components/UpgradeButton.tsx`
+  post here and redirect.
+- `app/billing/success/page.tsx` — where Checkout lands afterwards. It
+  re-verifies the session with Stripe on the server, then the
+  `GrantEntitlement` island calls…
+- `app/api/billing/confirm/route.ts` — …which grants the entitlement
+  into a signed, httpOnly cookie (`aq_ent`, `lib/entitlements.ts`).
+  Granting is idempotent per checkout session.
+- `app/api/stripe/webhook/route.ts` — verifies the Stripe signature
+  against the **raw** body and handles `checkout.session.completed`,
+  `customer.subscription.updated`, `customer.subscription.deleted`,
+  `invoice.payment_failed`. With no database there is no server-side
+  record to update, so v1 verifies, logs, and acknowledges (200) —
+  entitlement state lives in the buyer's cookie (see limits in
+  `lib/entitlements.ts`).
+
+How entitlements change asking (`app/api/ask/route.ts`): active Pro
+skips the daily cap (fair use: **500 queries/month**, counted in the
+same cookie) and may pick the whole free roster; otherwise the 5/day
+free quota applies, and when it runs out a purchased **credit** is
+spent per query. `/api/quota` also reports `pro` / `credits` for
+display.
+
+### Stripe environment variables (server-only)
+
+| Env var | What it is |
+| --- | --- |
+| `STRIPE_SECRET_KEY` | Secret key — sandbox `sk_test_…`, live `sk_live_…` |
+| `STRIPE_WEBHOOK_SECRET` | Webhook signing secret (`whsec_…`) for `/api/stripe/webhook` |
+| `STRIPE_PRICE_PRO_MONTHLY` | Price id — Pro, $10/mo CAD |
+| `STRIPE_PRICE_PRO_YEARLY` | Price id — Pro, $96/yr CAD |
+| `STRIPE_PRICE_CREDITS` | Price id — 100 query credits, $5 CAD one-off |
+
+With `STRIPE_SECRET_KEY` unset the whole site behaves as it did before
+payments: checkout answers 503 "not configured" and the upgrade buttons
+show their coming-soon notice. Nothing is charged in that state.
+
+Sandbox objects (Geddit Stripe account → sandbox, created Dec 2026):
+
+| Plan | Price id |
+| --- | --- |
+| Pro monthly $10 CAD | `price_1UjZqULZPwFHbFFLmyy1kc9m` |
+| Pro yearly $96 CAD | `price_1UjZtiLZPwFHbFFLb49J0pNB` |
+| Credits $5 CAD | `price_1UjZxkLZPwFHbFFLlQuh71NI` |
+
+### Testing payments
+
+1. Put the **sandbox** values of all five env vars in `.env.local`
+   (or Vercel) and restart/deploy.
+2. On the homepage pricing section, click a Pro or credits button —
+   you land on Stripe's hosted checkout.
+3. Pay with the test card `4242 4242 4242 4242`, any future expiry,
+   any CVC. Pro starts its 7-day trial (no charge); credits complete
+   immediately.
+4. You return to `/billing/success`, which confirms with Stripe and
+   activates the entitlement in your browser. Ask questions to see the
+   daily cap gone (Pro) or credits counting down after 5 free queries.
+5. Webhooks: point a sandbox webhook endpoint at
+   `https://www.askemall.com/api/stripe/webhook` (or use the Stripe
+   CLI locally) and watch events arrive in the dashboard's webhook log.
+
+Going live = create the same products in live mode, swap the five env
+vars for the live key, live price ids, and a live webhook secret, and
+redeploy. No code changes.
+
 ## Shareable links: how persistence works (and its limits)
 
 There is **no database**. A share link carries its own data: the question +
@@ -77,8 +150,10 @@ keep the same `/a/[id]` route.
 
 - [ ] Free-tier API keys (Gemini, Groq, OpenRouter) — see above.
 - [ ] Vercel deploy + DNS for askemall.com (Porkbun).
-- [ ] Stripe account + Pro/credits checkout (the UI shows a "coming soon"
-      notice today; no real payments are wired up).
+- [x] Stripe account + Pro/credits checkout — wired up Dec 2026
+      (hosted Checkout, 7-day Pro trial, cookie entitlements; see
+      "Payments (Stripe)" above). Sandbox-tested; going live is an
+      env-var swap once the live products exist.
 - [ ] Privacy policy + terms (a template is fine for MVP).
 - [ ] Accounts + server-side quota if the cookie cap is abused.
 - [ ] AdSense (or another ad slot) for the free tier, if wanted.

@@ -22,7 +22,14 @@ export interface AskResponse {
   /** Share id for /a/[id]. The id itself carries the encoded payload. */
   shareId: string;
   createdAt: string;
+  /** True when this query ran under an active Pro entitlement. */
+  pro?: boolean;
+  /** Query-credit balance after this query (present when billing is on). */
+  credits?: number;
 }
+
+/** The three things Stripe Checkout sells. Keys map to env-configured prices. */
+export type PlanKey = "pro_monthly" | "pro_yearly" | "credits";
 
 /** What a share link carries. Everything in here is public by design. */
 export interface SharePayload {

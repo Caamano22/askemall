@@ -1,33 +1,98 @@
 "use client";
 
 import { useState } from "react";
+import type { PlanKey } from "@/lib/types";
 
 /**
- * Pro / Credits upgrade button. Payments are NOT wired up yet — there is no
- * Stripe account — so clicking shows an honest "coming soon" notice instead
- * of a fake checkout.
+ * Pro / Credits purchase button. Posts the chosen plan to /api/checkout
+ * and redirects the browser to the Stripe-hosted checkout page.
+ *
+ * If payments aren't configured yet (the API answers 503 with code
+ * "not_configured"), it falls back to the honest "coming soon" notice —
+ * the site behaves exactly as it did before Stripe was wired up, and
+ * nothing is ever charged from this button itself.
  */
 export function UpgradeButton({
+  plan = "pro_monthly",
   children,
   className = "",
+  variant = "primary",
 }: {
+  plan?: PlanKey;
   children: React.ReactNode;
   className?: string;
+  variant?: "primary" | "secondary";
 }) {
-  const [showNotice, setShowNotice] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [notice, setNotice] = useState<{
+    kind: "info" | "error";
+    text: string;
+  } | null>(null);
+
+  async function startCheckout() {
+    if (pending) return;
+    setPending(true);
+    setNotice(null);
+    try {
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ plan }),
+      });
+      const data = await res.json().catch(() => null);
+      if (res.ok && typeof data?.url === "string") {
+        window.location.href = data.url;
+        return; // Redirecting away; leave the button in its pending state.
+      }
+      if (data?.code === "not_configured") {
+        setNotice({
+          kind: "info",
+          text: "Checkout is coming soon — payments aren't fully wired up yet. Nothing has been charged.",
+        });
+      } else {
+        setNotice({
+          kind: "error",
+          text:
+            typeof data?.error === "string"
+              ? data.error
+              : "Couldn't start checkout — please try again.",
+        });
+      }
+    } catch {
+      setNotice({
+        kind: "error",
+        text: "Couldn't reach the server — check your connection and retry.",
+      });
+    } finally {
+      setPending(false);
+    }
+  }
+
+  const palette =
+    variant === "primary"
+      ? "bg-accent text-white hover:opacity-90"
+      : "bg-white border border-accent text-accent hover:bg-accent hover:text-white";
+
   return (
     <span className="block">
       <button
         type="button"
-        onClick={() => setShowNotice(true)}
-        className={`cursor-pointer rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-white hover:opacity-90 ${className}`}
+        onClick={startCheckout}
+        disabled={pending}
+        className={`cursor-pointer rounded-full px-5 py-2.5 text-sm font-bold disabled:opacity-60 disabled:cursor-wait ${palette} ${className}`}
       >
-        {children}
+        {pending ? "Opening checkout…" : children}
       </button>
-      {showNotice && (
-        <span className="mt-2 block rounded-lg bg-[#e8f3f0] px-3 py-2 text-[13px] leading-snug text-[#0f766e]">
-          Pro checkout is coming soon — payments aren&apos;t wired up yet
-          (Stripe is still to be connected). Nothing has been charged.
+      {notice && (
+        <span
+          role={notice.kind === "error" ? "alert" : undefined}
+          className={`mt-2 block rounded-lg px-3 py-2 text-[13px] leading-snug ${
+            notice.kind === "error"
+              ? "bg-[#fdf1ea] text-[#9a3412]"
+              : "bg-[#e8f3f0] text-[#0f766e]"
+          }`}
+        >
+          {notice.text}
         </span>
       )}
     </span>
@@ -49,7 +114,10 @@ export function ProLockedCard({ label, note }: { label: string; note: string }) 
         {note} — unlock this model and five others with Pro.
       </p>
       <div className="mt-3">
-        <UpgradeButton className="px-4 py-2 text-[13px]">
+        <UpgradeButton
+          plan="pro_monthly"
+          className="px-4 py-2 text-[13px]"
+        >
           Upgrade to Pro
         </UpgradeButton>
       </div>

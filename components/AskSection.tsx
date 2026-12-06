@@ -23,6 +23,8 @@ export default function AskSection() {
   const [shareId, setShareId] = useState<string | null>(null);
   const [remaining, setRemaining] = useState<number | null>(null);
   const [limit, setLimit] = useState(5);
+  const [pro, setPro] = useState(false);
+  const [credits, setCredits] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [proNote, setProNote] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -34,6 +36,10 @@ export default function AskSection() {
         if (d && typeof d.remaining === "number") {
           setRemaining(d.remaining);
           setLimit(d.limit ?? 5);
+        }
+        if (d) {
+          setPro(!!d.pro);
+          if (typeof d.credits === "number") setCredits(d.credits);
         }
       })
       .catch(() => {
@@ -84,6 +90,8 @@ export default function AskSection() {
       setShareId(body.shareId);
       setRemaining(body.remaining);
       setLimit(body.limit);
+      if (body.pro) setPro(true);
+      if (typeof body.credits === "number") setCredits(body.credits);
     } catch {
       setError("Couldn't reach the server — check your connection and retry.");
     } finally {
@@ -112,7 +120,8 @@ export default function AskSection() {
   const slowest = timed.length
     ? timed.reduce((a, b) => (a.ms! > b.ms! ? a : b))
     : null;
-  const outOfQueries = remaining !== null && remaining <= 0;
+  const outOfQueries =
+    remaining !== null && remaining <= 0 && !pro && credits <= 0;
 
   return (
     <div>
@@ -138,7 +147,7 @@ export default function AskSection() {
                 onClick={() =>
                   atLimit
                     ? setProNote(
-                        `Free picks ${FREE_PICK_LIMIT} models per query. Pro picks any 6 — and checkout is coming soon (Stripe isn't connected yet).`,
+                        `Free picks ${FREE_PICK_LIMIT} models per query. Pro picks any 6 — see pricing below.`,
                       )
                     : toggleModel(m.id)
                 }
@@ -166,7 +175,7 @@ export default function AskSection() {
               type="button"
               onClick={() =>
                 setProNote(
-                  "That model is Pro-only. Pro checkout is coming soon — payments aren't wired up yet (Stripe is still to be connected).",
+                  "That model is Pro-only. See pricing below to upgrade — Pro starts with a 7-day free trial.",
                 )
               }
               title="Pro only"
@@ -193,16 +202,31 @@ export default function AskSection() {
           Free: pick any {FREE_PICK_LIMIT} of {FREE_PROVIDERS.length} free
           models · Pro picks any 6, incl. GPT-4o and Claude.
         </p>
-        <p className="text-[13px] text-muted mt-2.5">
-          Free plan:{" "}
-          <b className="text-ink">
-            {remaining ?? 5} of {limit} queries left today
-          </b>{" "}
-          · Pro is unlimited ($10/month) —{" "}
-          <a href="#pricing" className="text-accent underline">
-            see pricing
-          </a>
-        </p>
+        {pro ? (
+          <p className="text-[13px] text-muted mt-2.5">
+            <b className="text-ink">Pro is active on this browser</b> — no
+            daily cap (500/month fair use)
+            {credits > 0 && <> · {credits} credits banked</>}
+          </p>
+        ) : (
+          <p className="text-[13px] text-muted mt-2.5">
+            Free plan:{" "}
+            <b className="text-ink">
+              {remaining ?? 5} of {limit} queries left today
+            </b>
+            {credits > 0 && (
+              <>
+                {" "}
+                · <b className="text-ink">{credits} credits</b> kick in when
+                they run out
+              </>
+            )}{" "}
+            · Pro is unlimited ($10/month) —{" "}
+            <a href="#pricing" className="text-accent underline">
+              see pricing
+            </a>
+          </p>
+        )}
         <p className="mt-2.5 text-[13px] text-muted">
           Try one:{" "}
           {EXAMPLES.map((ex, i) => (

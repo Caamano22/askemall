@@ -77,11 +77,16 @@ export default function Home() {
                 7-day free trial
               </li>
             </ul>
-            <div className="mt-4">
-              <UpgradeButton>Upgrade to Pro</UpgradeButton>
-              <p className="text-[12.5px] text-muted mt-2">
-                Checkout is coming soon — Stripe isn&apos;t connected yet, so
-                no payments are taken.
+            <div className="mt-4 flex flex-col gap-2">
+              <UpgradeButton plan="pro_monthly">
+                Go Pro — $10/month
+              </UpgradeButton>
+              <UpgradeButton plan="pro_yearly" variant="secondary">
+                Go Pro — $96/year (save 20%)
+              </UpgradeButton>
+              <p className="text-[12.5px] text-muted mt-1">
+                Both plans start with a 7-day free trial — you&apos;re not
+                charged until it ends. Cancel anytime.
               </p>
             </div>
           </div>
@@ -104,7 +109,7 @@ export default function Home() {
               </li>
             </ul>
             <div className="mt-4">
-              <UpgradeButton>Buy credits</UpgradeButton>
+              <UpgradeButton plan="credits">Buy credits</UpgradeButton>
             </div>
           </div>
         </div>
