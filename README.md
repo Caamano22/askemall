@@ -113,6 +113,9 @@ Going live = create the same products in live mode, swap the five env
 vars for the live key, live price ids, and a live webhook secret, and
 redeploy. No code changes.
 
+Dec 6, 2026: sandbox env vars added in Vercel; redeployed so they take
+effect for the end-to-end test.
+
 ## Shareable links: how persistence works (and its limits)
 
 There is **no database**. A share link carries its own data: the question +
