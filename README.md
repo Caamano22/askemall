@@ -157,7 +157,8 @@ keep the same `/a/[id]` route.
       (hosted Checkout, 7-day Pro trial, cookie entitlements; see
       "Payments (Stripe)" above). Sandbox-tested; going live is an
       env-var swap once the live products exist.
-- [ ] Privacy policy + terms (a template is fine for MVP).
+- [x] Privacy policy + terms — live at /privacy and /terms (plain-language
+      template, Dec 6, 2026; linked from the homepage footer).
 - [ ] Accounts + server-side quota if the cookie cap is abused.
 - [ ] AdSense (or another ad slot) for the free tier, if wanted.
 - [ ] askemall.ca: still unregistered — register it and redirect it to .com.

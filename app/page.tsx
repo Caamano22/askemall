@@ -1,3 +1,4 @@
+import Link from "next/link";
 import AskSection from "@/components/AskSection";
 import { UpgradeButton } from "@/components/UpgradeButton";
 
@@ -148,6 +149,15 @@ export default function Home() {
         tiers of Gemini, Groq and OpenRouter when the site owner has added
         their (free) API keys; a model without a key shows as not set up
         rather than failing silently. Free plan: 5 queries a day per visitor.
+        <span className="block mt-2">
+          <Link href="/privacy" className="underline underline-offset-2">
+            Privacy policy
+          </Link>
+          {" · "}
+          <Link href="/terms" className="underline underline-offset-2">
+            Terms of use
+          </Link>
+        </span>
       </footer>
     </div>
   );
