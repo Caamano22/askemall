@@ -158,6 +158,7 @@ export default function Home() {
             Terms of use
           </Link>
         </span>
+        <span className="block mt-2">AskEmAll is a Caamo Labs project.</span>
       </footer>
     </div>
   );
