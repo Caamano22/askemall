@@ -26,6 +26,10 @@ export const metadata: Metadata = {
       "One question. Every AI's answer, side by side. Free: 5 queries a day.",
     type: "website",
   },
+  twitter: {
+    // Image itself comes from app/twitter-image.tsx (same art as OG).
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({
