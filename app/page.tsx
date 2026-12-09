@@ -158,6 +158,24 @@ export default function Home() {
             Terms of use
           </Link>
         </span>
+        <span className="block mt-2">
+          More from Caamo Labs:{" "}
+          <a href="https://geddit.ca" target="_blank" rel="noreferrer" className="underline underline-offset-2">
+            Geddit
+          </a>
+          {" · "}
+          <a href="https://rentalrights.ca" target="_blank" rel="noreferrer" className="underline underline-offset-2">
+            RentalRights
+          </a>
+          {" · "}
+          <a href="https://stratarights.ca" target="_blank" rel="noreferrer" className="underline underline-offset-2">
+            StrataRights
+          </a>
+          {" · "}
+          <a href="https://travelrights.ca" target="_blank" rel="noreferrer" className="underline underline-offset-2">
+            TravelRights
+          </a>
+        </span>
         <span className="block mt-2">AskEmAll is a Caamo Labs project.</span>
       </footer>
     </div>
