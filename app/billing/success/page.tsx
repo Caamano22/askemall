@@ -7,6 +7,7 @@ import { PLANS, getStripe, verifyCheckoutSession } from "@/lib/stripe";
 export const metadata: Metadata = {
   title: "Thanks for your purchase — AskEmAll",
   description: "Your AskEmAll purchase confirmation.",
+  robots: { index: false, follow: false },
 };
 
 /**

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://askemall.com/terms" },
   title: "Terms of use — AskEmAll",
   description:
     "The terms for using AskEmAll: free tier, Pro pricing and trial, credits, and what the answers are and are not.",

@@ -14,9 +14,9 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "AskEmAll — Ask one question, get every AI's answer",
+  title: "Ask Multiple AI Models at Once | AskEmAll",
   description:
-    "Type a question once and AskEmAll asks Gemini, Llama and Mistral at the same time, then shows the answers side by side so you can compare. Free: 5 queries a day. Pro adds GPT-4o, Claude and Gemini Pro.",
+    "Ask one question and compare answers from multiple AI models side by side. Free 5 queries a day with Gemini Flash, GPT-OSS 120B, Nemotron and Qwen 3; Pro adds GPT-4o, Claude and Gemini Pro.",
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://askemall.com",
   ),

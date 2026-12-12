@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.askemall.com";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://askemall.com";
 
 // Fixed last-modified date so the sitemap prerenders statically.
-const LAST_MODIFIED = "2026-12-06";
+const LAST_MODIFIED = "2026-12-11";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
