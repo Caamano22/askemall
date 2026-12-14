@@ -165,19 +165,19 @@ export default function Home() {
         </span>
         <span className="block mt-2">
           More from Caamo Labs:{" "}
-          <a href="https://geddit.ca" target="_blank" rel="noreferrer" className="underline underline-offset-2">
+          <a href="https://www.geddit.ca" target="_blank" rel="noreferrer" className="underline underline-offset-2">
             Geddit
           </a>
           {" · "}
-          <a href="https://rentalrights.ca" target="_blank" rel="noreferrer" className="underline underline-offset-2">
+          <a href="https://www.rentalrights.ca" target="_blank" rel="noreferrer" className="underline underline-offset-2">
             RentalRights
           </a>
           {" · "}
-          <a href="https://stratarights.ca" target="_blank" rel="noreferrer" className="underline underline-offset-2">
+          <a href="https://www.stratarights.ca" target="_blank" rel="noreferrer" className="underline underline-offset-2">
             StrataRights
           </a>
           {" · "}
-          <a href="https://travelrights.ca" target="_blank" rel="noreferrer" className="underline underline-offset-2">
+          <a href="https://www.travelrights.ca" target="_blank" rel="noreferrer" className="underline underline-offset-2">
             TravelRights
           </a>
         </span>
