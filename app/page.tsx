@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "https://askemall.com" },
+  alternates: { canonical: "https://www.askemall.com" },
 };
 import AskSection from "@/components/AskSection";
 import { UpgradeButton } from "@/components/UpgradeButton";

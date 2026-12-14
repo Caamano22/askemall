@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://askemall.com";
+// www is the canonical host (the apex redirects to it).
+const SITE_URL = "https://www.askemall.com";
 
 export default function robots(): MetadataRoute.Robots {
   return {

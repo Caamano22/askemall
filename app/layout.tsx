@@ -17,9 +17,8 @@ export const metadata: Metadata = {
   title: "Ask Multiple AI Models at Once | AskEmAll",
   description:
     "Ask one question and compare answers from multiple AI models side by side. Free 5 queries a day with Gemini Flash, GPT-OSS 120B, Nemotron and Qwen 3; Pro adds GPT-4o, Claude and Gemini Pro.",
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://askemall.com",
-  ),
+  // www is the canonical host (the apex redirects to it).
+  metadataBase: new URL("https://www.askemall.com"),
   openGraph: {
     title: "AskEmAll — Ask 'em all",
     description:
